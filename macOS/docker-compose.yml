@@ -1,0 +1,26 @@
+version: "2"
+services:
+  slskd:
+    image: slskd/slskd
+    container_name: slskd
+    ports:
+      - "5030:5030"
+#      - "5031:5031"
+      - "66666:66666"
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - "SLSKD_SHARED_DIR=/music"
+      - SLSKD_URL_BASE=/slskd
+      - SLSKD_DOWNLOADS_DIR=/downloads
+      - SLSKD_INCOMPLETE_DIR=/incompletes
+      - SLSKD_UMASK=000
+      - SLSKD_FILE_PERMISSION_MODE=666
+      - SLSKD_SLSK_LISTEN_PORT=66666
+      - SLSKD_SLSK_USERNAME=Username
+      - SLSKD_SLSK_PASSWORD=Password
+
+# Update the directories to reflect the location of your folders
+    volumes:
+      - /DirectoryTo/Library:/music:rw
+      - /DirectoryTo/Downloads:/downloads:rw
+      - /DirectoryTo/Incompletes:/incompletes:rw
